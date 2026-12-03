@@ -1,0 +1,365 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-rasa), var(--font-rasa-gu), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-gu: var(--font-rasa-gu), var(--font-rasa), serif;
+}
+
+/* An evening in a pol house: geru limewash walls, white line-painting, ochre mud floor,
+   dark wood and jali, aged brass, and lantern light as the only glow. */
+@theme {
+  --color-geru: #8a3320;
+  --color-geru-deep: #6b2617;
+  --color-lime: #f3e6cf;
+  --color-lime-2: #e9d8b8;
+  --color-ochre: #b9832f;
+  --color-wood: #2a1a11;
+  --color-wood-2: #3b2518;
+  --color-brass: #b8914f;
+  --color-brass-hi: #d9b778;
+  --color-lantern: #f2b65a;
+  --color-leaf: #3d5636;
+  --color-ink: #25170f;
+  --color-muted: #6a5040;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --gutter: clamp(1.1rem, 4vw, 3.5rem);
+  --room: clamp(5rem, 11vw, 10rem);
+  /* Limewash: a fine grain plus slow clouds, felt rather than seen (pre-rendered: public/textures, see README) */
+  --grain: url("/textures/grain.webp");
+  --clouds: url("/textures/clouds.webp");
+  --frieze: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='30' fill='none' stroke='%23000' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M0 2.5H128M0 27.5H128'/%3E%3Cpath d='M0 6.2H128M0 23.8H128' stroke-width='.8'/%3E%3Cpath d='M32 8.5l6.5 6.5-6.5 6.5-6.5-6.5zM32 12.2l2.8 2.8-2.8 2.8-2.8-2.8z'/%3E%3Cpath d='M78 18.5l4.2-6.5 4.2 6.5 4.2-6.5 4.2 6.5 4.2-6.5 4.2 6.5 4.2-6.5 4.2 6.5'/%3E%3Cg fill='%23000' stroke='none'%3E%3Ccircle cx='9' cy='15' r='1.7'/%3E%3Ccircle cx='17' cy='15' r='1'/%3E%3Ccircle cx='47' cy='15' r='1'/%3E%3Ccircle cx='55' cy='15' r='1.7'/%3E%3Ccircle cx='68' cy='15' r='1'/%3E%3Ccircle cx='122' cy='15' r='1'/%3E%3C/g%3E%3C/svg%3E");
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-wood);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  scrollbar-color: var(--color-brass) var(--color-wood);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  background: var(--color-lime);
+  overflow-x: clip;
+  font-variant-numeric: lining-nums;
+}
+
+::selection {
+  background: var(--color-geru);
+  color: var(--color-lime);
+}
+.wall ::selection,
+.wood ::selection {
+  background: var(--color-lantern);
+  color: var(--color-wood);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-geru);
+  outline-offset: 3px;
+}
+.wall :focus-visible,
+.wood :focus-visible,
+.leaf :focus-visible {
+  outline-color: var(--color-lantern);
+}
+
+@layer components {
+  .gu {
+    font-family: var(--font-gu);
+    font-feature-settings: normal;
+  }
+
+  .display {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+  }
+
+  .wrap {
+    padding-inline: var(--gutter);
+  }
+
+  /* ── Surfaces ── */
+  .wall {
+    background-color: var(--color-geru);
+    background-image: var(--grain), var(--clouds);
+    background-size: auto, 100% 100%;
+    background-repeat: repeat, no-repeat;
+    color: var(--color-lime);
+  }
+  .lime {
+    background-color: var(--color-lime);
+    background-image: var(--grain), var(--clouds);
+    background-size: auto, 100% 100%;
+    background-repeat: repeat, no-repeat;
+    color: var(--color-ink);
+  }
+  .wood {
+    background-color: var(--color-wood);
+    background-image: var(--grain);
+    color: var(--color-lime);
+  }
+  /* The mud floor */
+  .ochre {
+    background-color: var(--color-ochre);
+    background-image: var(--grain), var(--clouds);
+    background-size: auto, 100% 100%;
+    background-repeat: repeat, no-repeat;
+    color: var(--color-ink);
+  }
+  .leaf {
+    background-color: var(--color-leaf);
+    background-image: var(--grain), var(--clouds);
+    background-size: auto, 100% 100%;
+    background-repeat: repeat, no-repeat;
+    color: var(--color-lime);
+  }
+
+  /* Lantern light falling from above */
+  .lantern-light {
+    background-image: radial-gradient(ellipse 60% 55% at 50% 0%, rgb(242 182 90 / 0.22), transparent 70%);
+  }
+
+  /* Woven cane dado, as on the lower walls */
+  .dado {
+    height: 2.75rem;
+    background-color: #5b3b24;
+    background-image:
+      repeating-linear-gradient(45deg, rgb(0 0 0 / 0.28) 0 2px, transparent 2px 9px),
+      repeating-linear-gradient(-45deg, rgb(255 230 190 / 0.12) 0 2px, transparent 2px 9px);
+    box-shadow: inset 0 6px 8px -4px rgb(0 0 0 / 0.45);
+  }
+
+  /* Carved frame: dark wood with a brass double line inside */
+  .frame {
+    position: relative;
+    border: 0.7rem solid var(--color-wood-2);
+  }
+  /* drawn above the photograph, so the brass lines read over it */
+  .frame::after {
+    content: "";
+    position: absolute;
+    inset: -0.7rem;
+    z-index: 1;
+    pointer-events: none;
+    box-shadow:
+      inset 0 0 0 1px rgb(184 145 79 / 0.7),
+      inset 0 0 0 0.7rem var(--color-wood-2),
+      inset 0 0 0 calc(0.7rem + 2px) var(--color-brass),
+      inset 0 0 0 calc(0.7rem + 5px) var(--color-wood-2),
+      inset 0 0 0 calc(0.7rem + 6px) var(--color-brass);
+  }
+  /* Painted frieze band: stepped diamonds, a chevron run and dots, in currentColor */
+  .frieze {
+    height: 30px;
+    background-color: currentColor;
+    -webkit-mask: var(--frieze) repeat-x center / auto 30px;
+    mask: var(--frieze) repeat-x center / auto 30px;
+  }
+
+  /* Line-art dishes: food colour appears only when a dish is lit */
+  .dish .food {
+    fill: transparent;
+    transition: fill 0.5s var(--ease-out-quart);
+  }
+  .dish[data-lit] .food,
+  .served .food {
+    fill: var(--food);
+  }
+  .dish[data-lit] .mark,
+  .served .mark {
+    color: rgb(74 42 20 / 0.72);
+  }
+
+  /* Lit tab: the chosen option has the lantern brought to it; the rest stay in shadow */
+  .lit-tab {
+    color: var(--color-geru-deep);
+    background: radial-gradient(ellipse 70% 90% at 50% 100%, rgb(242 182 90 / 0.5), transparent 75%);
+    box-shadow: inset 0 -2px 0 var(--color-lantern);
+  }
+
+
+  /* Brass nameplate: the action vocabulary */
+  .plate {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1.4rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+    border: 1px solid var(--color-brass);
+    outline: 1px solid rgb(184 145 79 / 0.6);
+    outline-offset: -5px;
+    transition:
+      background-color 0.25s,
+      color 0.25s,
+      box-shadow 0.4s var(--ease-out-quart),
+      translate 0.4s var(--ease-out-quart);
+  }
+  .plate:hover {
+    translate: 0 -2px;
+    box-shadow: 0 10px 26px -10px rgb(242 182 90 / 0.55);
+  }
+  .plate-lit {
+    background: var(--color-lime);
+    color: var(--color-geru-deep);
+  }
+  .plate-lit:hover {
+    background: #fff3dd;
+  }
+
+  /* Text link with a drawn underline */
+  .link {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    transition: background-size 0.35s var(--ease-out-quart);
+    padding-bottom: 2px;
+  }
+  .link:hover {
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+  }
+
+  /* Dotted menu leaders */
+  .leader {
+    flex: 1;
+    min-width: 1.5rem;
+    border-bottom: 1px dotted color-mix(in srgb, currentColor 40%, transparent);
+    transform: translateY(-0.3em);
+  }
+
+  /* Lit state: the one active-state language (a lantern brought to it) */
+  .lit {
+    color: var(--color-lantern);
+    text-shadow: 0 0 18px rgb(242 182 90 / 0.45);
+  }
+}
+
+/* ── Motion ───────────────────────────────────────────────────────────────
+   Hero copy rises on load in pure CSS. Scroll reveals hide only after <RevealObserver/> arms the page,
+   so nothing stays hidden without JS. */
+[data-reveal="load"] .w {
+  animation: word-rise 0.9s var(--ease-out-expo) both;
+  animation-delay: calc(var(--d, 0s) + var(--i, 0) * 40ms);
+}
+[data-fade] {
+  animation: fade-rise 0.9s var(--ease-out-expo) both;
+  animation-delay: var(--fd, 0.5s);
+}
+@keyframes word-rise {
+  from {
+    transform: translateY(108%);
+  }
+}
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Doorways open: photographs reveal from the centre outwards, like two leaves of a door */
+[data-reveal="door"] {
+  clip-path: inset(0 0 0 0);
+}
+.reveal-armed [data-reveal="door"]:not(.in) {
+  clip-path: inset(0 50% 0 50%);
+}
+[data-reveal="door"].in {
+  transition: clip-path 1.3s var(--ease-out-expo);
+}
+.reveal-armed [data-reveal="fade"]:not(.in) {
+  opacity: 0;
+  transform: translateY(20px);
+}
+[data-reveal="fade"].in {
+  transition:
+    opacity 0.9s var(--ease-out-quart),
+    transform 0.9s var(--ease-out-quart);
+}
+
+/* Servings land once, with one press, then stay still */
+.reveal-armed [data-reveal="serve"]:not(.in) .serving {
+  opacity: 0;
+}
+[data-reveal="serve"].in .serving {
+  animation: serve 0.55s var(--ease-out-quart) both;
+  animation-delay: calc(var(--i, 0) * 420ms + 150ms);
+}
+@keyframes serve {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) scale(1.12);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(0) scale(0.97);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* Word-split headings: each word is its own inline-block, which widens the gaps — pull them back */
+[data-reveal="load"] {
+  word-spacing: -0.06em;
+}
+
+/* Native popover used for the branch chooser */
+[popover] {
+  margin: auto;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+[popover]::backdrop {
+  background: rgb(20 10 4 / 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal="load"] .w,
+  [data-fade] {
+    animation: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}

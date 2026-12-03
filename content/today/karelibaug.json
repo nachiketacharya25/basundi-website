@@ -1,0 +1,122 @@
+{
+  "_howToEdit": "Change 'date' (YYYY-MM-DD) and the 'dish' values each day. Labels are the thali's fixed courses.",
+  "date": "2026-10-01",
+  "groups": [
+    {
+      "title": "Sweets",
+      "titleGu": "મીઠાઈ",
+      "items": [
+        {
+          "label": "Liquid sweet",
+          "dish": "Dudhpak"
+        },
+        {
+          "label": "Dry sweet",
+          "dish": "Mungdal halwa & malpua"
+        }
+      ]
+    },
+    {
+      "title": "Farsan",
+      "titleGu": "ફરસાણ",
+      "items": [
+        {
+          "label": "Fry farsan",
+          "dish": "Punjabi samosa"
+        },
+        {
+          "label": "Boil farsan",
+          "dish": "Nylon khaman"
+        },
+        {
+          "label": "Live chaat",
+          "dish": "Delhi chaat"
+        }
+      ]
+    },
+    {
+      "title": "Sabji",
+      "titleGu": "શાક",
+      "items": [
+        {
+          "label": "Green sabji",
+          "dish": "Guvar masala"
+        },
+        {
+          "label": "Kathod sabji",
+          "dish": "Safed choli"
+        },
+        {
+          "label": "Potato sabji",
+          "dish": "Kanda bataka sukhi bhaji"
+        },
+        {
+          "label": "Punjabi sabji",
+          "dish": "Paneer tikka masala"
+        }
+      ]
+    },
+    {
+      "title": "Breads",
+      "titleGu": "રોટલી",
+      "items": [
+        {
+          "label": "Fulka roti"
+        },
+        {
+          "label": "Puri"
+        },
+        {
+          "label": "Methi thepla",
+          "note": "lunch"
+        },
+        {
+          "label": "Biscuit bhakhri",
+          "note": "dinner"
+        }
+      ]
+    },
+    {
+      "title": "Dal & Rice",
+      "titleGu": "દાળ ભાત",
+      "items": [
+        {
+          "label": "Steamed rice"
+        },
+        {
+          "label": "Gujarati dal"
+        },
+        {
+          "label": "Tikhi dal"
+        },
+        {
+          "label": "Gujarati kadhi"
+        }
+      ]
+    },
+    {
+      "title": "On the side",
+      "titleGu": "સાથે",
+      "items": [
+        {
+          "label": "Buttermilk"
+        },
+        {
+          "label": "Chatni"
+        },
+        {
+          "label": "Papad"
+        },
+        {
+          "label": "Salad"
+        },
+        {
+          "label": "Pickle"
+        },
+        {
+          "label": "Special pan mukhvas"
+        }
+      ]
+    }
+  ]
+}
