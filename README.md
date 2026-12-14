@@ -1,6 +1,8 @@
 # Basundi — The Authentic Gujarati Thali
 
-Website for Basundi, Vadodara. Built with Next.js 16, Tailwind 4 and Lenis.
+The website for Basundi, a Gujarati thali restaurant with two branches in Vadodara. It shows the day's thali for each branch, the full menu and prices, the branches' locations, hours and ordering links. If the restaurant hasn't updated a branch's menu today, the site says so instead of showing an old one as current.
+
+It's built with Next.js 16 and Tailwind CSS 4, and designed around a Gujarati pol house: hand-drawn folk art and a typeface that sets Gujarati and English together. It scores 100 on desktop Lighthouse in every category.
 
 ```bash
 npm install
